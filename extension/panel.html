@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>API Flow Recorder</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header class="deck" id="ready">
+  <form id="startForm">
+    <h1><label for="flowName">What are you about to do?</label></h1>
+    <input id="flowName" maxlength="100" autocomplete="off" placeholder="For example: Login">
+    <button class="record" type="submit"><span class="disc" aria-hidden="true"></span>Start recording</button>
+  </form>
+</header>
+
+<header class="deck on" id="live" hidden>
+  <p class="state"><span class="disc" aria-hidden="true"></span>Recording</p>
+  <h1 id="liveName"></h1>
+  <form id="nextForm">
+    <label for="nextName">Next task, before you click into it</label>
+    <div class="inline"><input id="nextName" maxlength="100" autocomplete="off" placeholder="For example: Wallet"><button type="submit">Switch</button></div>
+  </form>
+  <button class="finish" id="stop">Done recording</button>
+</header>
+
+<p id="notice" role="status" hidden></p>
+
+<main id="liveBody" hidden>
+  <div id="otherTab" class="callout" hidden>
+    <p>This tab isn’t being recorded.</p>
+    <button id="addTab">Record this tab too</button>
+  </div>
+  <div id="emptyLive" class="callout">
+    <p>Use the website as you normally would. To include what loads when the page opens, refresh it now. Unsaved text on the page will be lost.</p>
+    <button id="reload">Refresh the page</button>
+  </div>
+  <p id="liveCount" role="status"></p>
+  <div id="liveStrip"></div>
+  <p id="ignored" class="hint" hidden></p>
+  <ul id="liveCalls" class="calls"></ul>
+</main>
+
+<main id="home">
+  <details id="only">
+    <summary><span><b>Websites to record</b><span id="onlyNow"></span></span><span class="change">Change</span></summary>
+    <label for="onlySites">Only record these websites (optional)</label>
+    <textarea id="onlySites" rows="3" spellcheck="false" autocapitalize="off" placeholder="For example: example.com, maps.googleapis.com" aria-describedby="onlyHint"></textarea>
+    <p class="hint" id="onlyHint">Separate websites with commas or new lines. example.com also covers api.example.com and www.example.com. Leave empty to record everything. Calls to other websites aren’t saved, so you can’t get them back later.</p>
+  </details>
+  <section id="intro">
+    <h2>How it works</h2>
+    <ol>
+      <li>Open your website in this tab.</li>
+      <li>Name a task and start recording. Chrome shows a “started debugging” bar while it runs, so leave that open.</li>
+      <li>Use the website, then save everything for Postman.</li>
+    </ol>
+  </section>
+  <section id="done" hidden>
+    <h2>Recorded tasks</h2>
+    <p class="hint">Each task becomes a folder in Postman. Each mark is one API call, coloured by website.</p>
+    <ul id="flows"></ul>
+  </section>
+  <details id="missed" hidden>
+    <summary></summary>
+    <p class="hint">The website’s code mentions these, but you haven’t used them yet. They are clues for what to record next. Some may be old or switched off.</p>
+    <ul id="missedList"></ul>
+  </details>
+  <p class="foot"><button class="link" id="clear">Delete everything recorded</button><span id="version"></span></p>
+</main>
+
+<main id="save" hidden>
+  <button class="link back" id="back">Back to tasks</button>
+  <h1>Save for Postman</h1>
+  <label for="collectionName">Collection name</label>
+  <input id="collectionName" maxlength="100" value="My website APIs">
+  <h2 id="siteTitle"></h2>
+  <div id="siteStrip"></div>
+  <ul id="siteList"></ul>
+  <p class="hint" id="siteHint">Everything is included unless you untick it. “May be tracking” is a guess from the name.</p>
+  <div class="choice">
+    <button class="solid" id="saveMine">Save for me</button>
+    <p class="hint">Includes your sign-in, so requests work until it expires. Don’t share this file.</p>
+  </div>
+  <div class="choice">
+    <button id="saveShare">Save to share</button>
+    <p class="hint">Sign-in and response data are removed. Text you typed into forms stays in, so check it first.</p>
+  </div>
+  <section id="next" class="callout" role="status" hidden>
+    <h2>Saved to Downloads</h2>
+    <p id="nextFile"></p>
+    <ol>
+      <li>In Postman, click <b>Import</b> and choose the file.</li>
+      <li id="vault">If Postman says it found secrets, unlock your vault and move them to your <b>Local Vault</b>.</li>
+      <li id="fill" hidden></li>
+      <li>Click the collection’s name to see every website it uses. Then open a request and click <b>Send</b>.</li>
+    </ol>
+    <p>Sending repeats the real action: an order request places another order.</p>
+  </section>
+</main>
+
+<div class="dock" id="dock" hidden><button class="solid" id="openSave">Save for Postman</button><p id="dockCount"></p></div>
+
+<dialog id="confirm" aria-labelledby="confirmText">
+  <p id="confirmText"></p>
+  <div class="row"><button id="confirmNo">Keep</button><button id="confirmYes" class="danger">Delete</button></div>
+</dialog>
+<script type="module" src="panel.js"></script>
+</body>
+</html>

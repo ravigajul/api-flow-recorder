@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "API Flow Recorder",
+  "version": "1.3.3",
+  "description": "Click through your website as usual and get a ready-to-use Postman collection. Everything stays on your computer.",
+  "minimum_chrome_version": "125",
+  "permissions": ["debugger", "sidePanel", "storage", "unlimitedStorage"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "side_panel": { "default_path": "panel.html" },
+  "action": { "default_title": "Open API Flow Recorder" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'" }
+}

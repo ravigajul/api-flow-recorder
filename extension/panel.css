@@ -1,0 +1,127 @@
+@font-face { font-family: Atkinson; src: url(fonts/atkinson.woff2) format("woff2"); font-weight: 200 800; }
+:root { color-scheme: light dark;
+  --surface: light-dark(#ffffff, #182530); --ink: light-dark(#17324d, #e6eef5); --soft: light-dark(#526779, #a3b5c4);
+  --line: light-dark(#d3dde5, #34475a); --tint: light-dark(#eaf0f5, #22333f);
+  --deck: light-dark(#17324d, #0e1a24); --rec: #b3202e; --alert: light-dark(#a81c2a, #ff9ea4);
+  --s0: light-dark(#257de0, #338ced); --s1: light-dark(#f47230, #e76624); --s2: light-dark(#00b894, #00a888);
+  --s3: light-dark(#f2a600, #d28e05); --s4: light-dark(#ee7fac, #e24d8b); --s5: light-dark(#008a17, #0aac23);
+  --s6: light-dark(#6a4ce2, #9887ef); --s7: light-dark(#8797a5, #7d8f9e); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); font: 16px/1.45 Atkinson, system-ui, sans-serif; }
+h1, h2, p, ul, ol { margin: 0; }
+h1 { font-size: 23px; line-height: 1.2; font-weight: 700; overflow-wrap: anywhere; }
+h2 { font-size: 17px; line-height: 1.3; font-weight: 700; }
+ul { list-style: none; padding: 0; }
+ol { padding-left: 22px; }
+ol li { margin: 6px 0; }
+main { flex: 1; padding: 20px 16px 24px; }
+main > * + * { margin-top: 12px; }
+.hint { color: var(--soft); font-size: 14px; }
+
+input:not([type=checkbox]), select, textarea { width: 100%; min-width: 0; padding: 10px 12px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--soft); border-radius: 4px; }
+input[type=checkbox] { flex: none; width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--s0); }
+button { font: inherit; font-weight: 600; padding: 9px 14px; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 4px; cursor: pointer; }
+button:hover { background: var(--tint); }
+button:disabled { opacity: .5; cursor: default; }
+::placeholder { color: var(--soft); opacity: .85; }
+.solid { width: 100%; background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.solid:hover { background: var(--ink); opacity: .9; }
+.danger { color: var(--alert); }
+.link { border: 0; padding: 4px 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 400; }
+.link:hover { background: none; text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--s0); outline-offset: 2px; }
+
+/* The deck is the recorder: navy at rest, red all over while it runs. */
+.deck { background: var(--deck); color: #fff; padding: 20px 16px; }
+.deck.on { background: var(--rec); }
+@media (min-height: 560px) { .deck.on { position: sticky; top: 0; z-index: 1; } }
+.deck input { border-color: transparent; }
+.deck :focus-visible { outline-color: #fff; }
+.deck h1 { margin-bottom: 12px; }
+.record, .finish { width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.record { margin-top: 10px; background: var(--rec); border-color: var(--rec); }
+.record:hover { background: #c92a39; }
+.disc { width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+.state { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+.state .disc { animation: pulse 1.6s infinite; }
+@keyframes pulse { 50% { opacity: .3; } }
+.deck label { font-size: inherit; }
+#nextForm label { display: block; font-size: 14px; margin-bottom: 4px; }
+.inline { display: flex; gap: 8px; }
+.inline input { flex: 1; }
+#nextForm button:hover { background: rgb(255 255 255 / .15); }
+.finish { margin-top: 14px; background: #fff; color: var(--rec); border-color: #fff; }
+.finish:hover { background: #ffe9ea; }
+
+#notice { padding: 12px 16px; background: var(--tint); border-bottom: 1px solid var(--line); }
+.callout { background: var(--tint); border-radius: 4px; padding: 14px; }
+.callout > * + * { margin-top: 10px; }
+#nextFile { overflow-wrap: anywhere; font-weight: 600; }
+#fill code { font: inherit; font-weight: 700; }
+
+/* One mark per API call, in its website's colour. */
+.strip { display: flex; flex-wrap: wrap; gap: 2px; }
+.strip i { width: 7px; height: 18px; border-radius: 1px; background: var(--c); }
+.strip i.off { background: none; box-shadow: inset 0 0 0 1px var(--line); }
+.strip i.new { animation: land .35s ease-out; }
+@keyframes land { from { transform: scaleY(0); } }
+.key { flex: none; width: 10px; height: 10px; border-radius: 2px; background: var(--c); margin-top: 6px; }
+
+.calls li { padding: 8px 0; border-top: 1px solid var(--line); }
+.calls small, .pick small { display: flex; gap: 6px; color: var(--soft); font-size: 14px; overflow-wrap: anywhere; }
+.bad { color: var(--alert); }
+
+#flows > li { border-top: 1px solid var(--line); }
+#flows > li:last-child { border-bottom: 1px solid var(--line); }
+.flow > summary { list-style: none; cursor: pointer; padding: 12px 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; }
+.flow > summary::-webkit-details-marker { display: none; }
+.flow > summary strong { font-size: 17px; overflow-wrap: anywhere; position: relative; padding-left: 20px; }
+.flow > summary strong::before { content: ""; position: absolute; left: 2px; top: 8px; width: 7px; height: 7px; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.flow[open] > summary strong::before { transform: rotate(45deg); }
+.flow > summary span { color: var(--soft); font-size: 14px; align-self: center; }
+.flow > summary .strip { grid-column: 1 / -1; }
+.flowbody { padding-bottom: 16px; }
+.flowbody > * + * { margin-top: 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.row button { padding: 5px 10px; font-size: 14px; }
+.site { display: flex; gap: 8px; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.pick label { display: flex; gap: 10px; padding: 5px 0; }
+.pick small { display: block; }
+.move { position: sticky; bottom: 12px; border: 1px solid var(--line); display: grid; gap: 8px; padding: 12px; background: var(--tint); border-radius: 4px; }
+
+#missed summary { cursor: pointer; font-weight: 700; }
+#only { border: 1px solid var(--soft); border-radius: 4px; padding: 10px 12px; }
+#only summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; overflow-wrap: anywhere; }
+#only summary::-webkit-details-marker { display: none; }
+#onlyNow { display: block; color: var(--soft); font-size: 14px; }
+.change { text-decoration: underline; text-underline-offset: 3px; }
+#only[open] .change { visibility: hidden; }
+#only label { display: block; margin: 12px 0 4px; }
+#only textarea { display: block; resize: vertical; margin-bottom: 6px; }
+#ignored { overflow-wrap: anywhere; }
+#missedList { margin-top: 8px; font-size: 14px; }
+#missedList li { padding: 6px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; color: var(--soft); font-size: 14px; }
+#home { display: grid; gap: 24px; align-content: start; grid-template-columns: minmax(0, 1fr); }
+#home > * { margin: 0; }
+#done > * + *, #intro > * + * { margin-top: 8px; }
+
+#save h1 { margin-bottom: 20px; }
+#save label[for] { display: block; }
+#save label[for] + input { margin-top: 4px; }
+#siteTitle { margin-top: 24px; }
+#siteList label { display: flex; gap: 10px; padding: 6px 0; }
+#siteList .name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#siteList .name small { display: block; color: var(--soft); font-size: 14px; }
+.choice { margin-top: 20px; }
+.choice button { width: 100%; margin-bottom: 6px; }
+
+.dock { position: sticky; bottom: 0; padding: 10px 16px; background: var(--surface); border-top: 1px solid var(--line); text-align: center; }
+/* While calls are ticked, moving them is the one job on screen. */
+body:has(.flow[open] .move:not([hidden])) .dock { display: none; }
+.dock p { color: var(--soft); font-size: 14px; margin-top: 4px; }
+dialog { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: inherit; max-width: 300px; padding: 18px; }
+dialog p { margin-bottom: 14px; }
+dialog::backdrop { background: rgb(14 26 36 / .6); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }

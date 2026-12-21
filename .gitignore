@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+*.har
+*.postman_collection*.json
+*.postman_environment*.json
+
+# Secrets that must never be committed
+*[Vv]ault*[Kk]ey*
+.env*
