@@ -83,6 +83,24 @@ Use a test account and a test site. Record signing in as its own first task: whe
 - Sites that sign in only with cookies, one-time codes or single sign-on usually need a new recording once the sign-in expires.
 - Responses over 500 KB are recorded without their example body.
 
+## How it compares with Fiddler
+
+[Fiddler](https://www.telerik.com/fiddler) is a network debugging tool for technical users. It shows the traffic so you can inspect and change it. API Flow Recorder records only the tabs you choose and turns them into a Postman collection.
+
+| | Fiddler | API Flow Recorder |
+|---|---|---|
+| How it works | A proxy between your computer and the internet | A Chrome extension |
+| Setup | Install an app. Reading HTTPS traffic across the computer means trusting its certificate; Fiddler Everywhere can capture a single Chrome or Edge window without that. | Load the extension. No certificate. |
+| What it sees | Browsers, desktop apps, and phones set up to use it | The Chrome tabs you record |
+| What you get | A list of requests to filter, exported in formats such as HAR and cURL | A Postman folder for each named task, with repeats merged |
+| Running requests later | You replace expired tokens and old IDs yourself | Tokens and new IDs pass from one request to later ones |
+| Changing traffic | Can edit, block or fake responses | Only records |
+| WebSockets | Captured | Not recorded |
+
+Use Fiddler to look at desktop or mobile apps, fake a response, or debug a connection. Use API Flow Recorder to click through a website and get an organised Postman collection. Neither can see calls between servers.
+
+Based on the [Fiddler Everywhere documentation](https://www.telerik.com/fiddler/fiddler-everywhere/documentation/introduction) in December 2026, not on a side-by-side test. Features differ between Fiddler versions.
+
 ## Permissions
 
 | Permission | Why |
