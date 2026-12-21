@@ -1,5 +1,7 @@
 # API Flow Recorder
 
+[![Tests](https://github.com/ravigajul/api-flow-recorder/actions/workflows/test.yml/badge.svg)](https://github.com/ravigajul/api-flow-recorder/actions/workflows/test.yml)
+
 A Chrome extension that turns clicking through a website into a ready-to-use Postman collection. It is for people who need to know which APIs a website uses but have no API documentation, and it needs no technical knowledge to use.
 
 Nothing is uploaded. Recordings stay in your Chrome profile until you delete them.

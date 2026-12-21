@@ -34,6 +34,7 @@ npm run screenshots -- <dir>    # every panel screen with made-up data
 ## Before you commit
 
 - Run `npm test`. Add a test for new behaviour.
+- GitHub runs the same tests on every pull request and every push to `main` (`.github/workflows/test.yml`). Do not merge while they fail.
 - Raise `version` in `extension/manifest.json` if users will see the change.
 - Keep panel wording short and plain. Errors say how to fix the problem.
 - Use made-up data and domains such as `example.com`. Never commit recordings, HAR files, exported collections, keys or real company names.
