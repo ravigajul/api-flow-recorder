@@ -128,7 +128,7 @@ Read [requirement.md](requirement.md) before changing behaviour. It records what
 This extension is free, and nothing in it is locked behind a sign-up. To hear about new versions and other tools:
 
 - **New versions:** on this page, click **Watch**, then **Custom**, then **Releases**.
-- **New tools:** follow [ravigajul on GitHub](https://github.com/ravigajul).
+- **New tools:** follow me on [LinkedIn](https://www.linkedin.com/in/ravigajul/) or [GitHub](https://github.com/ravigajul).
 - **Ideas and problems:** [open an issue](https://github.com/ravigajul/api-flow-recorder/issues). Issues are public, so leave out recordings, tokens and personal data.
 
 ## Credits
