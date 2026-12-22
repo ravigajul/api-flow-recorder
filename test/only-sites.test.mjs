@@ -18,13 +18,15 @@ test('reading and matching the list', () => {
 
 test('recording with and without a list', { timeout: 40_000 }, async () => {
   const PORT = 4572, SITE = `http://127.0.0.1:${PORT}/`; // its embedded page calls localhost, a second website
-  const site = await startSite(PORT); const ext = path.resolve(import.meta.dirname, '../extension');
+  const ext = path.resolve(import.meta.dirname, '../extension');
   const ctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.tmpdir(), 'afr-')), {
     ...(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : { channel: 'chromium' }), headless: true, viewport: { width: 360, height: 800 },
     args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`] });
+  const site = await startSite(PORT);
   try {
     const sw = ctx.serviceWorkers()[0] || await ctx.waitForEvent('serviceworker');
     const panel = await ctx.newPage(); await panel.goto(`chrome-extension://${new URL(sw.url()).host}/panel.html`);
+    await panel.evaluate(() => chrome.storage.local.set({ agreed: true }));
     const shop = await ctx.newPage(); await shop.goto(SITE);
     const record = async (name, list) => {
       await shop.bringToFront(); await panel.waitForTimeout(300);

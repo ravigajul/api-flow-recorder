@@ -10,7 +10,7 @@ let error = '';
 async function load() {
   const all = await chrome.storage.local.get(null);
   state = {
-    session: all.session || {}, flows: all.flows || [], codePaths: all.codePaths || [], skipSites: all.skipSites || [], onlySites: all.onlySites || [], name: all.name || '',
+    session: all.session || {}, flows: all.flows || [], codePaths: all.codePaths || [], skipSites: all.skipSites || [], onlySites: all.onlySites || [], name: all.name || '', agreed: !!all.agreed,
     calls: Object.keys(all).filter((k) => k.startsWith('call:')).map((k) => all[k]).sort((a, b) => a.t - b.t),
   };
   const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
@@ -217,6 +217,16 @@ function ask(text) {
   });
 }
 
+// Asked once, before anything is recorded.
+function agree() {
+  $('consent').showModal();
+  return new Promise((done) => {
+    $('consentYes').onclick = () => { done(true); $('consent').close(); };
+    $('consentNo').onclick = () => $('consent').close();
+    $('consent').onclose = () => done(false);
+  });
+}
+
 // Saves the list. A typo stops the recording from starting rather than quietly missing calls.
 async function saveOnly() {
   const { sites, bad } = parseSites($('onlySites').value);
@@ -234,6 +244,11 @@ async function saveOnly() {
 
 async function start(extra) {
   if (!await saveOnly()) { $('onlySites').focus(); return; }
+  if (!state.agreed) {
+    if (!await agree()) return;
+    state.agreed = true;
+    await chrome.storage.local.set({ agreed: true });
+  }
   $('next').hidden = true;
   if (await send('start', { tabId, ...extra })) { scrollTo(0, 0); $('flowName').value = ''; $('stop').focus(); }
 }

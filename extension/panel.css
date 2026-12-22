@@ -123,5 +123,13 @@ body:has(.flow[open] .move:not([hidden])) .dock { display: none; }
 .dock p { color: var(--soft); font-size: 14px; margin-top: 4px; }
 dialog { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: inherit; max-width: 300px; padding: 18px; }
 dialog p { margin-bottom: 14px; }
+#consent { max-width: 328px; }
+#consent h2 { margin-bottom: 10px; }
+#consent p { font-size: 15px; }
+#consent .row button { font-size: 16px; padding: 9px 14px; }
+.agree { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.agree:hover { background: var(--ink); opacity: .9; }
+a { color: inherit; text-underline-offset: 3px; }
+.links { justify-content: flex-start; gap: 8px 18px; }
 dialog::backdrop { background: rgb(14 26 36 / .6); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }

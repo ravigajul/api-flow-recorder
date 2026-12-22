@@ -104,11 +104,32 @@ export function parseMultipart(text, contentType) {
   }).filter((p) => p.key);
 }
 
+// Numbers count too: a PIN is often sent as 1234 rather than "1234". A number called
+// "pass" is left alone, because it is nearly always a tally.
+const mustHide = (v, k) => isNeverStore(k)
+  && ((typeof v === 'string' && v !== '') || (typeof v === 'number' && norm(k) !== 'pass'));
+
+function hideInJson(text, json, swap) {
+  let hidden = false;
+  const safe = mapLeaves(json, (v, k) => { if (!mustHide(v, k)) return v; hidden = true; return swap(k); });
+  // Keep the original text when nothing was hidden: re-writing it would round very large numbers.
+  return hidden ? JSON.stringify(safe) : text;
+}
+
+// Websites sometimes send a password or card number back.
+export function cleanResponse(text) {
+  const json = parseJson(text);
+  return json === undefined ? text : hideInJson(text, json, () => '(hidden)');
+}
+
+export const cleanHeaders = (headers) =>
+  Object.fromEntries(Object.entries(headers || {}).map(([k, v]) => [k, mustHide(v, k) ? `{{${camel(k)}}}` : v]));
+
 // Turns raw request text into {kind, ...} and swaps passwords for a blank variable
 // before anything is saved.
 export function readBody(text, contentType = '') {
   if (!text) return null;
-  const hide = (v, k) => (typeof v === 'string' && v && isNeverStore(k) ? `{{${camel(k)}}}` : v);
+  const hide = (v, k) => (mustHide(v, k) ? `{{${camel(k)}}}` : v);
   if (/multipart\/form-data/i.test(contentType)) {
     return { kind: 'multipart', fields: parseMultipart(text, contentType).map((f) => (f.file ? f : { ...f, value: hide(f.value, f.key) })) };
   }
@@ -116,12 +137,7 @@ export function readBody(text, contentType = '') {
     return { kind: 'form', fields: [...new URLSearchParams(text)].map(([key, value]) => ({ key, value: hide(value, key) })) };
   }
   const json = parseJson(text);
-  if (json !== undefined) {
-    let hidden = false;
-    const safe = mapLeaves(json, (v, k) => { const h = hide(v, k); if (h !== v) hidden = true; return h; });
-    // Keep the original text when nothing was hidden: re-writing it would round very large numbers.
-    return { kind: 'json', text: hidden ? JSON.stringify(safe) : text };
-  }
+  if (json !== undefined) return { kind: 'json', text: hideInJson(text, json, (k) => `{{${camel(k)}}}`) };
   return { kind: 'text', text };
 }
 

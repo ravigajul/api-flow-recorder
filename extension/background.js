@@ -1,5 +1,5 @@
 // Watches network traffic of the tabs being recorded and saves API calls locally.
-import { isApiCall, isWanted, readBody, cleanUrl, findCodePaths } from './lib/rules.js';
+import { isApiCall, isWanted, readBody, cleanUrl, cleanHeaders, cleanResponse, findCodePaths } from './lib/rules.js';
 
 const MAX_RESPONSE = 500_000;
 const MAX_SCRIPT = 8_000_000;
@@ -84,6 +84,7 @@ async function findOrMakeFlow({ flowId, name }) {
 const commands = {
   async start({ tabId, name, flowId }) {
     if (session.recording) return;
+    if (!(await chrome.storage.local.get('agreed')).agreed) throw Object.assign(new Error(), { plain: 'Agree to what will be saved before you record.' });
     const { flow, keep } = await findOrMakeFlow({ flowId, name });
     onlySites = (await chrome.storage.local.get('onlySites')).onlySites || [];
     session = { recording: true, flowId: flow.id, tabs: [], notice: '', ignored: [] };
@@ -141,7 +142,9 @@ const commands = {
   async clearAll() {
     if (session.recording) await commands.stop();
     codePaths.clear();
+    const { agreed } = await chrome.storage.local.get('agreed');
     await chrome.storage.local.clear();
+    if (agreed) await chrome.storage.local.set({ agreed });
     if (onlySites.length) await chrome.storage.local.set({ onlySites }); // a setting, not a recording
     await saveSession();
   },
@@ -165,8 +168,8 @@ async function save(r, response, bodyText) {
   const type = Object.entries(headers).find(([k]) => k.toLowerCase() === 'content-type')?.[1] || '';
   const call = {
     id: `${Date.now()}-${++seq}`, flowId: r.flowId, t: r.t, method: r.method, url: cleanUrl(r.url),
-    headers, body: readBody(r.postData, type), status: response.status, statusText: response.statusText || '',
-    mime: response.mimeType || '', response: bodyText ?? '',
+    headers: cleanHeaders(headers), body: readBody(r.postData, type), status: response.status, statusText: response.statusText || '',
+    mime: response.mimeType || '', response: cleanResponse(bodyText ?? ''),
   };
   await chrome.storage.local.set({ [`call:${r.flowId}:${call.id}`]: call });
 }

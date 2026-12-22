@@ -29,7 +29,8 @@ npm run screenshots -- <dir>    # every panel screen with made-up data
 3. Show real addresses in requests, not a `{{baseUrl}}` variable.
 4. Never store passwords, PINs, card numbers or security codes. Hide them before saving.
 5. Keep everything on the user's computer: no server, analytics or remote code.
-6. Keep recording state in storage, because Chrome can stop the service worker at any time.
+6. Never record before the person has agreed to what is saved.
+7. Keep recording state in storage, because Chrome can stop the service worker at any time.
 
 ## Before you commit
 

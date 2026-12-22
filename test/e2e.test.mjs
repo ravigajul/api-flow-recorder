@@ -16,11 +16,11 @@ const run = (collection, envVar = []) => new Promise((res, rej) => newman.run({ 
 const fails = (s) => s.run.failures.map((f) => `${f.source?.name}: ${f.error.message}`);
 
 test('record, export, run in Postman runner', { timeout: 120_000 }, async () => {
-  const site = await startSite(PORT);
   const ctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.tmpdir(), 'afr-')), {
     ...(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : { channel: 'chromium' }), headless: true, acceptDownloads: true, viewport: { width: 380, height: 900 },
     args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`],
   });
+  const site = await startSite(PORT); // after the browser: a failed launch must not leave this running
   try {
     const sw = ctx.serviceWorkers()[0] || await ctx.waitForEvent('serviceworker');
     const panel = await ctx.newPage();
@@ -34,7 +34,17 @@ test('record, export, run in Postman runner', { timeout: 120_000 }, async () => 
     const title = (t) => shop.waitForFunction((x) => document.title === x, t);
     if (shots) await panel.screenshot({ path: `${shots}/1-ready.png` });
 
-    await begin('Sign in');
+    // Nothing is recorded until the person has agreed to what is saved.
+    await panel.evaluate(() => { document.querySelector('#flowName').value = 'Sign in'; });
+    await click('#startForm button'); await panel.waitForSelector('#consent[open]', { state: 'attached' });
+    if (shots) await panel.screenshot({ path: `${shots}/0-consent.png` });
+    await click('#consentNo'); await panel.waitForTimeout(300);
+    assert.ok(await panel.isHidden('#live'));
+    const refused = await panel.evaluate(async () => chrome.runtime.sendMessage({ type: 'start', tabId: (await chrome.tabs.query({ active: true }))[0].id, name: 'Sneaky' }));
+    assert.equal(refused.ok, false); assert.match(refused.error, /Agree/);
+    assert.equal(await panel.evaluate(async () => (await chrome.storage.local.get('flows')).flows), undefined);
+    await click('#startForm button'); await panel.waitForSelector('#consent[open]', { state: 'attached' }); await click('#consentYes');
+    await panel.waitForSelector('#live:not([hidden])', { state: 'attached' });
     await shop.bringToFront(); await panel.waitForTimeout(300);
     await click('#reload'); await shop.waitForTimeout(1200);
     await shop.click('#login'); await title('signed in');
@@ -156,5 +166,6 @@ test('record, export, run in Postman runner', { timeout: 120_000 }, async () => 
     assert.match(await panel.textContent('#notice'), /tab was closed/);
     await click('#clear'); await click('#confirmYes'); await panel.waitForTimeout(500);
     assert.doesNotMatch(await readAll(), /tok_|call:/);
+    assert.equal(JSON.parse(await readAll()).agreed, true, 'asked once only');
   } finally { await ctx.close(); site.close(); }
 });

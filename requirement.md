@@ -29,6 +29,7 @@ Non-technical people. They name a task, use the website as normal, and end up wi
 | The optional website list is empty by default, meaning record everything. While recording, name what is being ignored. | Same reason. Ignored calls can't be recovered. |
 | Show real addresses in requests, not a `{{baseUrl}}` variable. | Users need to see at a glance which domain each request uses. |
 | Never store passwords, PINs, card numbers or security codes. Export them as blank variables. | They outlive the recording. |
+| Say what is saved, and get agreement, before the first recording. The service worker refuses to start without it. | People should know that sign-ins are stored, and the Chrome Web Store expects it. |
 | Offer two files: private with sign-in, shareable without. | One file can't be both ready to run and safe to share. |
 | Everything stays local: no server, analytics or remote code. | Recordings contain live sessions. |
 | Use the `debugger` API with a side panel, not a DevTools panel. | DevTools puts off non-technical users. |
@@ -41,13 +42,14 @@ Non-technical people. They name a task, use the website as normal, and end up wi
 | `extension/background.js` | Service worker. Attaches the debugger, turns network events into saved calls, and handles commands from the panel. The only writer of tasks, calls and session. |
 | `extension/lib/rules.js` | Pure rules: what is an API call, what is secret, what is an ID, website list matching, code path scanning. |
 | `extension/lib/postman.js` | Pure conversion from recorded calls to a collection. `signature()` decides which calls are the same request. |
-| `extension/panel.*` | Side panel. Draws from storage and sends commands. Writes only settings: name, website list, unticked websites. |
+| `extension/panel.*` | Side panel. Draws from storage and sends commands. Writes only settings: name, website list, unticked websites, agreement. |
 | `sample-site/` | Fake shop with sign-in, cookies, a forgery check, IDs, an embedded page, a popup and a tracking-style call. Also used by the tests. |
 | `test/e2e.test.mjs` | Records the shop with the real extension, then runs both exports with Newman. |
 | `test/only-sites.test.mjs` | The optional website list. |
+| `test/secrets.test.mjs` | What is hidden before saving. |
 | `test/preview.mjs` | Screenshots with made-up data. |
 
-Stored in `chrome.storage.local`: `session`, `flows`, `call:<flowId>:<callId>`, `codePaths`, `onlySites`, `skipSites`, `name`.
+Stored in `chrome.storage.local`: `session`, `flows`, `call:<flowId>:<callId>`, `codePaths`, `onlySites`, `skipSites`, `name`, `agreed`.
 
 ## Rules for changes
 

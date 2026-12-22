@@ -34,7 +34,7 @@ After pulling a new version, click the reload arrow on the extension's card, the
    ```
 
 2. Open http://127.0.0.1:4580/ in Chrome and click the red recorder icon.
-3. Name the task `Login` and click **Start recording**, then **Refresh the page**. Click **Sign in** on the shop.
+3. Name the task `Login` and click **Start recording**. The first time, read what gets saved and click **Agree and start**. Then click **Refresh the page**. Click **Sign in** on the shop.
 4. In the panel, type `Orders` under **Next task** and click **Switch**. Click **Place an order, pay, then cancel it** on the shop.
 5. Click **Done recording**. You should see two tasks, Login and Orders.
 6. Click **Save for Postman**, then **Save for me**.
@@ -71,7 +71,8 @@ Use a test account and a test site. Record signing in as its own first task: whe
 - Each coloured mark in the panel is one API call, and each colour is a website. Grey means it may be tracking, or there are more than seven websites.
 - Tracking and advertising calls are labelled, never dropped.
 - If you list websites, calls to others are not saved and can't be recovered. The panel names them while you record.
-- Passwords, PINs, card numbers and security codes are recognised by field name and never saved. An unusually named field could be missed.
+- Passwords, PINs, card numbers and security codes are recognised by field name and hidden before saving, in what you send and in JSON replies. An unusually named field could be missed.
+- The first time you record, the panel explains what is saved and asks you to agree. See the [privacy policy](PRIVACY.md).
 - Sign-in tokens are stored unencrypted in the Chrome profile. Use **Delete everything recorded** when you finish.
 
 ## Limits
@@ -121,6 +122,14 @@ npm run screenshots -- <dir>   # renders every panel screen with made-up data
 To use a Chromium you already have, set `CHROMIUM` to its path. Branded Chrome won't work, because it no longer loads extensions from the command line.
 
 Read [requirement.md](requirement.md) before changing behaviour. It records what the product must do, why, and how the code is organised.
+
+## Get updates
+
+This extension is free, and nothing in it is locked behind a sign-up. To hear about new versions and other tools:
+
+- **New versions:** on this page, click **Watch**, then **Custom**, then **Releases**.
+- **New tools:** follow [ravigajul on GitHub](https://github.com/ravigajul).
+- **Ideas and problems:** [open an issue](https://github.com/ravigajul/api-flow-recorder/issues). Issues are public, so leave out recordings, tokens and personal data.
 
 ## Credits
 

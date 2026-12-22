@@ -68,6 +68,7 @@
     <ul id="missedList"></ul>
   </details>
   <p class="foot"><button class="link" id="clear">Delete everything recorded</button><span id="version"></span></p>
+  <p class="foot links"><a href="https://github.com/ravigajul/api-flow-recorder/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy</a><a href="https://github.com/ravigajul/api-flow-recorder/issues" target="_blank" rel="noopener">Send feedback</a><a href="https://github.com/ravigajul/api-flow-recorder#get-updates" target="_blank" rel="noopener">Get updates</a></p>
 </main>
 
 <main id="save" hidden>
@@ -102,6 +103,13 @@
 
 <div class="dock" id="dock" hidden><button class="solid" id="openSave">Save for Postman</button><p id="dockCount"></p></div>
 
+<dialog id="consent" aria-labelledby="consentTitle">
+  <h2 id="consentTitle">What gets saved</h2>
+  <p>While you record, this extension saves the API calls made by the tabs you choose. That includes web addresses, sign-in cookies and tokens, text you enter, and the website’s replies, which can contain personal data.</p>
+  <p>It’s used only to show your recordings and make your Postman file. It stays in this Chrome profile, unencrypted, until you delete it. Nothing is sent to the developer.</p>
+  <p>Only record websites you’re allowed to test. <a href="https://github.com/ravigajul/api-flow-recorder/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy policy</a></p>
+  <div class="row"><button id="consentNo">Not now</button><button id="consentYes" class="agree">Agree and start</button></div>
+</dialog>
 <dialog id="confirm" aria-labelledby="confirmText">
   <p id="confirmText"></p>
   <div class="row"><button id="confirmNo">Keep</button><button id="confirmYes" class="danger">Delete</button></div>
