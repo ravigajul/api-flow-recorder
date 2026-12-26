@@ -14,7 +14,16 @@ The screenshots use made-up data.
 
 ## Install the extension
 
-You need Chrome 125 or later. There is nothing to build.
+You need Chrome 125 or later.
+
+1. Open [API Flow Recorder on the Chrome Web Store](https://chromewebstore.google.com/detail/api-flow-recorder/hcocopmfcdlilknieeaiemdcgaenoibp) and click **Add to Chrome**.
+2. Click the puzzle icon in the toolbar and pin **API Flow Recorder**.
+
+Chrome keeps it up to date for you.
+
+### Install from the source code instead
+
+Use this if you want to change the code. There is nothing to build.
 
 1. Clone or download this repository.
 2. In Chrome, open `chrome://extensions` and turn on **Developer mode** (top right).
