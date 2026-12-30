@@ -44,6 +44,7 @@ Non-technical people. They name a task, use the website as normal, and end up wi
 | `extension/lib/postman.js` | Pure conversion from recorded calls to a collection. `signature()` decides which calls are the same request. |
 | `extension/panel.*` | Side panel. Draws from storage and sends commands. Writes only settings: name, website list, unticked websites, agreement. |
 | `sample-site/` | Fake shop with sign-in, cookies, a forgery check, IDs, an embedded page, a popup and a tracking-style call. Also used by the tests. |
+| `demo/` | Public practice shop at https://ravigajul.github.io/api-flow-recorder/, published by `.github/workflows/demo.yml`. A static page that calls DummyJSON, a public practice API, so recorded requests also work in Postman. Not used by the tests. |
 | `test/e2e.test.mjs` | Records the shop with the real extension, then runs both exports with Newman. |
 | `test/only-sites.test.mjs` | The optional website list. |
 | `test/secrets.test.mjs` | What is hidden before saving. |

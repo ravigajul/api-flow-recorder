@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo shop</title>
+<meta name="description" content="A practice shop for trying API Flow Recorder. Nothing here is real.">
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f7f5f0; color: #26231d; font: 16px/1.5 system-ui, sans-serif; }
+  .bar { background: #234f3f; color: #fff; padding: 14px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; }
+  .bar b { font-size: 20px; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px 24px 40px; }
+  .note { margin: 0 0 18px; color: #5d574b; }
+  section { background: #fff; border: 1px solid #ddd7ca; border-radius: 8px; padding: 16px 18px; margin-bottom: 16px; }
+  h2 { font-size: 18px; margin: 0 0 10px; }
+  form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+  label { font-size: 14px; color: #5d574b; }
+  input { display: block; font: inherit; color: #26231d; background: #f7f5f0; padding: 8px 10px; width: 180px; border: 1px solid #ddd7ca; border-radius: 6px; }
+  button { font: inherit; font-weight: 600; color: #fff; background: #234f3f; border: 1px solid #234f3f; border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+  button:disabled { background: #fff; color: #6d675b; border-color: #ddd7ca; cursor: default; }
+  button:focus-visible, a:focus-visible { outline: 3px solid #d98a1f; outline-offset: 2px; }
+  #products { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+  #products img { display: block; width: 100%; height: 110px; object-fit: contain; }
+  #products p { margin: 6px 0 8px; font-size: 15px; }
+  .cart { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .cart p { margin: 0; }
+  a { color: #234f3f; }
+</style>
+</head>
+<body>
+<div class="bar"><b>Demo shop</b><span id="who" role="status">Not signed in</span></div>
+<main>
+  <p class="note">A practice site for <a href="https://github.com/ravigajul/api-flow-recorder">API Flow Recorder</a>. Nothing here is real, and nothing is bought or saved. <span id="notice"></span></p>
+  <section>
+    <h2>Sign in</h2>
+    <form id="login">
+      <label>Username<input name="username" value="emilys" readonly></label>
+      <label>Password<input name="password" value="emilyspass" readonly></label>
+      <button id="signin">Sign in</button>
+    </form>
+  </section>
+  <section>
+    <h2>Kitchen</h2>
+    <ul id="products"><li>Loading…</li></ul>
+  </section>
+  <section class="cart">
+    <div><h2>Cart</h2><p id="cart" role="status">Sign in to use the cart.</p></div>
+    <button id="empty" disabled>Empty the cart</button>
+  </section>
+  <p class="note">The data comes from <a href="https://dummyjson.com">DummyJSON</a>, a free practice API. The sign-in is its shared example user.</p>
+</main>
+<script src="shop.js"></script>
+</body>
+</html>
