@@ -32,9 +32,25 @@ Use this if you want to change the code. There is nothing to build.
 
 After pulling a new version, click the reload arrow on the extension's card, then close and reopen the panel. The version is shown at the bottom of the panel. Don't click **Remove**: that deletes your recordings.
 
-## Try it on the sample website
+## Try it on the demo shop
 
-`sample-site` is a small fake shop that runs on your computer. It needs [Node.js](https://nodejs.org) 20.11 or later and no other installation.
+Practise on the [demo shop](https://ravigajul.github.io/api-flow-recorder/) before you record your own website. Nothing on it is real, and there is nothing to install apart from the extension.
+
+1. Open the [demo shop](https://ravigajul.github.io/api-flow-recorder/) and click the red recorder icon.
+2. Name the task `Login` and click **Start recording**. The first time, read what gets saved and click **Agree and start**. Then click **Refresh the page**.
+3. Click **Sign in** on the shop.
+4. In the panel, type `Cart` under **Next task** and click **Switch**. On the shop, click **Add to cart**, then **Empty the cart**.
+5. Click **Done recording**. You should see two tasks, Login and Cart.
+6. Click **Save for Postman**, then **Save for me**.
+7. Import the file in Postman and send the requests.
+
+To run **Submit login** in Postman, set the `password` variable to `emilyspass`. Passwords are never saved, by design.
+
+The shop's data comes from [DummyJSON](https://dummyjson.com), a free practice API run by someone else, so it can be slow or unavailable at times.
+
+### Run the test shop on your computer instead
+
+`sample-site` is a second fake shop with harder cases: cookies, two websites, a pop-up and a tracking-style call. The automated tests use it. It needs [Node.js](https://nodejs.org) 20.11 or later.
 
 1. In the repository folder, run:
 

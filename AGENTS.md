@@ -21,6 +21,7 @@ npm run screenshots -- <dir>    # every panel screen with made-up data
 - `extension/lib/postman.js`: recorded calls to a Postman collection
 - `extension/panel.*`: the side panel
 - `sample-site/`, `test/`: fake shop and tests
+- `demo/`: public practice shop, published to GitHub Pages when it changes on `main`
 
 ## Do not break these
 
