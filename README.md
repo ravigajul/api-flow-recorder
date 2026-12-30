@@ -6,6 +6,8 @@ A Chrome extension that turns clicking through a website into a ready-to-use Pos
 
 Nothing is uploaded. Recordings stay in your Chrome profile until you delete them.
 
+**[Watch the 3-minute how-to video](https://youtu.be/6oeHgcn4oIw)**
+
 | Record a task | See every website it used | Save for Postman |
 |---|---|---|
 | ![Red panel while recording a task, listing each API call and its website](docs/readme-recording.png) | ![Recorded tasks, each with a strip of coloured marks, one per API call](docs/readme-tasks.png) | ![List of websites with tick boxes, and the two save buttons](docs/readme-save.png) |
