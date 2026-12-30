@@ -54,3 +54,6 @@ function card(product) {
 call('GET', '/products/category/kitchen-accessories?limit=4&select=title,price,thumbnail')
   .then(({ products }) => $('products').replaceChildren(...products.map(card)))
   .catch((e) => { $('products').textContent = `${e.message}. Wait a minute and refresh the page.`; });
+
+// Comes from this site rather than the practice API, so a recording shows two websites.
+fetch('notice.json').then((r) => r.json()).then((n) => { $('notice').textContent = n.message; }).catch(() => {});

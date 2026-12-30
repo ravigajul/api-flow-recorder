@@ -41,7 +41,7 @@ Practise on the [demo shop](https://ravigajul.github.io/api-flow-recorder/) befo
 3. Click **Sign in** on the shop.
 4. In the panel, type `Cart` under **Next task** and click **Switch**. On the shop, click **Add to cart**, then **Empty the cart**.
 5. Click **Done recording**. You should see two tasks, Login and Cart.
-6. Click **Save for Postman**, then **Save for me**.
+6. Click **Save for Postman**. Two websites are listed, the shop and its practice API. Untick any you don't need, then click **Save for me**.
 7. Import the file in Postman and send the requests.
 
 To run **Submit login** in Postman, set the `password` variable to `emilyspass`. Passwords are never saved, by design.
