@@ -36,6 +36,7 @@ $('empty').onclick = () => run($('empty'), $('cart'), async () => {
   $('cart').textContent = 'Your cart is empty.';
 });
 
+// The pictures are this project's own drawings, named after the product's id.
 function card(product) {
   const add = Object.assign(document.createElement('button'), { textContent: 'Add to cart', disabled: !user });
   add.setAttribute('aria-label', `Add ${product.title} to cart`);
@@ -47,11 +48,11 @@ function card(product) {
   const item = document.createElement('li');
   const text = document.createElement('p');
   text.append(product.title, document.createElement('br'), `$${product.price}`);
-  item.append(Object.assign(document.createElement('img'), { src: product.thumbnail, alt: '' }), text, add);
+  item.append(Object.assign(document.createElement('img'), { src: `images/${product.id}.svg`, alt: '', onerror: (e) => { e.target.style.visibility = 'hidden'; } }), text, add);
   return item;
 }
 
-call('GET', '/products/category/kitchen-accessories?limit=4&select=title,price,thumbnail')
+call('GET', '/products/category/kitchen-accessories?limit=4&select=title,price')
   .then(({ products }) => $('products').replaceChildren(...products.map(card)))
   .catch((e) => { $('products').textContent = `${e.message}. Wait a minute and refresh the page.`; });
 
